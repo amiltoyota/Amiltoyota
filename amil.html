@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Amil Toyota Advisor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body { margin:0; font-family: Arial; background:#f5f5f5; }
+
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+      url('https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6');
+      background-size: cover;
+      color:white;
+      text-align:center;
+      padding:80px 20px;
+    }
+
+    .hero h1 { font-size:36px; margin-bottom:10px; }
+
+    .btn {
+      background:#25D366;
+      color:white;
+      padding:15px 25px;
+      border-radius:8px;
+      text-decoration:none;
+      display:inline-block;
+      margin-top:15px;
+      font-weight:bold;
+    }
+
+    .section { padding:40px 20px; text-align:center; }
+
+    .card {
+      background:white;
+      padding:20px;
+      margin:15px auto;
+      border-radius:12px;
+      max-width:320px;
+      box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .grid {
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    input {
+      padding:10px;
+      width:85%;
+      margin:5px;
+    }
+
+    button {
+      background:#25D366;
+      color:white;
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      margin-top:10px;
+      width:90%;
+    }
+
+    .dark {
+      background:#111;
+      color:white;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Amil Toyota Advisor</h1>
+  <p>Pakar Toyota | Deal Terbaik | Fast Approval</p>
+  <a class="btn" href="https://wa.me/60189602906">WhatsApp Sekarang</a>
+</div>
+
+<!-- TRUST -->
+<div class="section">
+  <h2>Kenapa Pilih Saya?</h2>
+  <div class="grid">
+    <div class="card">✔ 100+ Customer Puas</div>
+    <div class="card">✔ Loan Lulus Cepat</div>
+    <div class="card">✔ Rebate Paling Tinggi</div>
+  </div>
+</div>
+
+<!-- MODEL -->
+<div class="section dark">
+  <h2>Model Popular</h2>
+  <div class="grid">
+    <div class="card">Vios – RM8xx/bulan</div>
+    <div class="card">Cross Hybrid – Jimat Minyak</div>
+    <div class="card">Veloz – Family Choice</div>
+  </div>
+</div>
+
+<!-- LOAN CALCULATOR -->
+<div class="section">
+  <h2>Check Loan Anda</h2>
+
+  <div class="card">
+    <input type="text" id="name" placeholder="Nama">
+    <input type="number" id="price" placeholder="Harga Kereta">
+    <input type="number" id="dp" placeholder="Downpayment">
+    <input type="number" id="rate" placeholder="Interest %">
+    <input type="number" id="year" placeholder="Tempoh (tahun)">
+
+    <button onclick="hantar()">Kira & WhatsApp</button>
+  </div>
+</div>
+
+<!-- TESTIMONI -->
+<div class="section dark">
+  <h2>Feedback Customer</h2>
+  <div class="card">“Service terbaik, proses laju!”</div>
+  <div class="card">“Senang deal, trusted advisor 👍”</div>
+</div>
+
+<!-- CTA -->
+<div class="section">
+  <h2>Dapatkan Deal Terbaik Hari Ini</h2>
+  <a class="btn" href="https://wa.me/60123456789">WhatsApp Amil</a>
+</div>
+
+<script>
+function hantar(){
+  let name = document.getElementById('name').value;
+  let price = document.getElementById('price').value;
+  let dp = document.getElementById('dp').value;
+  let rate = document.getElementById('rate').value / 100 / 12;
+  let year = document.getElementById('year').value * 12;
+
+  let loan = price - dp;
+  let monthly = (loan * rate) / (1 - Math.pow(1 + rate, -year));
+
+  let msg = "Hi Amil,%0A Saya " + name +
+  "%0A Nak tanya Toyota" +
+  "%0A Harga: RM " + price +
+  "%0A DP: RM " + dp +
+  "%0A Bulanan: RM " + monthly.toFixed(0);
+
+  let phone = "60189602906"; // tukar nombor kau
+
+  window.open("https://wa.me/" + phone + "?text=" + msg);
+}
+</script>
+
+</body>
+</html>
